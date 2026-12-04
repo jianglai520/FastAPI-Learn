@@ -1,0 +1,24 @@
+POST /api/login HTTP/1.1          ← 请求行（方法 + 路径 + 版本）
+Host: example.com                 ┐
+Content-Type: application/json    │  ← 请求头（Header）
+Authorization: Bearer abc123      │
+User-Agent: Chrome/120             ┘
+                                  ← 空行（分隔头和体）
+{"username":"tom","pwd":"123"}    ← 请求体（Body）
+
+一个请求由三部分组成：请求行、请求头、请求体。头部与体之间用一个空行隔开。
+
+请求头介绍：
+Authorization: Bearer abc123 → "我是谁，这是我的通行证"
+User-Agent: Chrome/120 → "我是用 Chrome 浏览器发的"
+Content-Type: application/json → "我下面那个包裹里装的是 JSON 格式"
+Content-Length: 35 → "包裹有多大"
+Accept-Language: zh-CN → "我希望你回中文"
+
+
+消息体介绍
+消息体即使“包裹里面真正装的东西”--你要提交给我服务器的业务数据本身。
+eg:
+{"username": "tom", "pwd": "jianglai520"}
+特点：
+可以是任意格式的内容（JSON、表单、文件二进制），体积可能很大。
