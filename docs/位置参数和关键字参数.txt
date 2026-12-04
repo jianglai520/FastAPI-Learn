@@ -1,0 +1,24 @@
+一、一句话区分
+写法	        接收什么	                    打包成什么类型
+*args	    位置参数（多余的位置实参）	    元组 tuple
+**kwargs	关键字参数（多余的关键字实参）	字典 dict
+
+
+*args：打包多余的位置参数
+def func(*args):
+    print(args)
+
+func(1, 2, 3)    # (1, 2, 3)  元组
+func("a", "b")   # ('a', 'b')
+func()    # () 一个都没传也不会报错
+
+**kwargs:打包多余的关键字参数
+def func(**kwargs):
+    print(kwargs)
+
+func(name = "Tom", age = 18)   # {'name': 'Tom', 'age': 18} 字典
+func()    # {}
+
+
+注意：参数是有顺序规则的
+普通参数 --> *args --> 默认参数 --> **kwargs

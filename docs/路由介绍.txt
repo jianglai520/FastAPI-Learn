@@ -1,0 +1,14 @@
+路由：
+路由就是 URL 地址与处理函数之间的映射关系；
+它决定了当用户访问某个特定网址时，服务器应该执行哪段代码来返回结果。
+
+
+
+用户访问 https://shop.com/products/42?color=red：
+
+1）URL 告诉浏览器：用 https 访问 shop.com 的 /products/42 路径，带参数 color=red。
+2）请求经网络路由（路由器转发）到达 shop.com 服务器。
+3）服务器后端路由匹配到 GET /products/:id，调用对应处理函数，取出 id=42、color=red，返回商品数据。
+4）如果前端是 SPA，浏览器里的前端路由还会根据 /products/42 决定渲染哪个组件。
+
+python的路由定义基于 Python 的装饰器模式。
