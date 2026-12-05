@@ -1,8 +1,25 @@
-Python请求体参数
+Python请求体参数:作用是创建、更新资源
+
+Python原生方式类型注解
 1.定义类型
 from pydantic import BaseModel
+class User(BaseModel):
+    username: str
+    password: str
 
 2.类型注解
 @app.post("/register")
 async def register(user: User):
     return user
+
+
+Pydantic类型注解
+1.定义类型
+class User(BaseModel):
+    username: str = Field(..., min_length = 2, max_length = 10, description = "用户名，长度要求：2-10")
+    password: str = Field(min_length = 3, max_length = 15, description = "密码要求3-10位")
+
+2.类型注解
+@app.post("/register")
+async def register(user: User):
+    return {"username": user.username, "message": "注册成功"}  # 不返回密码
