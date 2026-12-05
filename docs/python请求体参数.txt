@@ -1,0 +1,8 @@
+Python请求体参数
+1.定义类型
+from pydantic import BaseModel
+
+2.类型注解
+@app.post("/register")
+async def register(user: User):
+    return user

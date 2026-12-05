@@ -1,0 +1,7 @@
+curl 和 ping 是两个完全不同的网络工具。
+
+ping主要的用途是测试主机是否可达、网络延迟
+curl主要的用途是传输数据、请求URL、调试HTTP API
+
+ping基于 ICMP 协议
+curl基于 TCP/UDP协议，最常用 HTTP/HTTPS、FTP等
