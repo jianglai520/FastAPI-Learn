@@ -1,0 +1,17 @@
+注意：默认情况下，FastAPI会自动将路径操作函数返回的 Python对象，
+经由 jsonable_encoder 转换为 JSON 兼容格式，并包装为 JSONResponse 返回。
+
+1.装饰器中指定相应类
+适用于固定返回类型（HTML、纯文本等）。
+
+@app.get("/html",response_class = HTMLResponse)
+async def get_html():
+    return "<h1>这是一级标题</h1>"
+
+2.返回响应对象
+使用于文件下载、图片、流式响应。
+
+@app.get("/Static")
+async def get_static():
+    path = "./Static/猫猫.png"
+    return FileResponse(path)
